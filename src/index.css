@@ -31,10 +31,6 @@ h1, h2, h3 { @apply font-display; }
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
   to { opacity: 1; transform: none; }
 }
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -22px, 0) scale(1.06); }
-}
 @keyframes marquee {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -43,10 +39,6 @@ h1, h2, h3 { @apply font-display; }
   0% { transform: scale(1); }
   45% { transform: scale(1.3); }
   100% { transform: scale(1); }
-}
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-kola) 55%, transparent); }
-  50% { box-shadow: 0 0 0 5px transparent; }
 }
 
 /* Scroll reveal */
@@ -59,11 +51,19 @@ h1, h2, h3 { @apply font-display; }
 
 /* Motion helpers */
 .page-in { animation: page-in 0.5s var(--ease-soft) both; }
-.drift { animation: drift 12s ease-in-out infinite; }
-.marquee-track { animation: marquee 32s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
 .pop { display: inline-block; animation: pop 0.45s var(--ease-soft); }
-.pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+
+/* Infinite clothing carousel */
+.carousel {
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.carousel-track {
+  animation: marquee var(--carousel-duration, 52s) linear infinite;
+  will-change: transform;
+}
+.carousel:hover .carousel-track,
+.carousel:focus-within .carousel-track { animation-play-state: paused; }
 
 .link-underline { position: relative; }
 .link-underline::after {
@@ -88,5 +88,7 @@ h1, h2, h3 { @apply font-display; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
+  .carousel { mask-image: none; -webkit-mask-image: none; overflow-x: auto; }
+  .carousel-track { animation: none; }
   html { scroll-behavior: auto; }
 }

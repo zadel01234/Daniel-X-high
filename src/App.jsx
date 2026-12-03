@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
 import { buildEnquiryLink } from "./utils/whatsapp";
+import { WhatsApp } from "./components/Icons";
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -44,7 +45,7 @@ export default function App() {
         aria-label="Chat on WhatsApp"
         className="group fixed bottom-5 left-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-[#25D366]/30 transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#25D366]/40"
       >
-        <span className="h-2 w-2 rounded-full bg-white/90 pulse-dot" />
+        <WhatsApp className="h-5 w-5 " />
         Chat with us
       </a>
     </>

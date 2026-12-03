@@ -6,6 +6,7 @@ import { useCart } from "../context/CartContext";
 import { Photo } from "../components/ProductCard";
 import Reveal from "../components/Reveal";
 import { buildOrderLink } from "../utils/whatsapp";
+import { Minus, Plus, WhatsApp } from "../components/Icons";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -22,7 +23,7 @@ export default function ProductDetail() {
     `rounded border px-4 py-2 text-sm transition-all duration-200 ease-soft ${
       active ? "border-indigo bg-indigo text-white shadow-md shadow-indigo/20" : "border-line bg-white hover:-translate-y-0.5 hover:border-ink/30"
     }`;
-  const stepBtn = "h-9 w-9 rounded border border-line bg-white transition-all duration-200 hover:border-ink/30 hover:bg-fog active:scale-95";
+  const stepBtn = "inline-flex h-9 w-9 items-center justify-center rounded border border-line bg-white transition-all duration-200 hover:border-ink/30 hover:bg-fog active:scale-95";
 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-2">
@@ -45,9 +46,13 @@ export default function ProductDetail() {
 
         <p className="mt-6 font-bold">Quantity</p>
         <div className="mt-2 flex items-center gap-3">
-          <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))} className={stepBtn}>-</button>
+          <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))} className={stepBtn}>
+            <Minus className="h-4 w-4" />
+          </button>
           <span className="w-6 text-center font-semibold">{qty}</span>
-          <button aria-label="Increase quantity" onClick={() => setQty(qty + 1)} className={stepBtn}>+</button>
+          <button aria-label="Increase quantity" onClick={() => setQty(qty + 1)} className={stepBtn}>
+            <Plus className="h-4 w-4" />
+          </button>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -61,8 +66,9 @@ export default function ProductDetail() {
             href={buildOrderLink([{ ...item, qty }])}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-[#25D366] px-7 py-3 font-bold text-white transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#25D366]/30 active:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3 font-bold text-white transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#25D366]/30 active:translate-y-0"
           >
+            <WhatsApp className="h-5 w-5" />
             Order on WhatsApp
           </a>
         </div>

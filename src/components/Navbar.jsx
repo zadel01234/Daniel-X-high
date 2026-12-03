@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { BRAND } from "../config";
 import { useCart } from "../context/CartContext";
+import { Cart } from "./Icons";
 
 export default function Navbar() {
   const { count, setOpen } = useCart();
@@ -16,8 +17,9 @@ export default function Navbar() {
           <NavLink to="/shop" className={link}>Shop</NavLink>
           <button
             onClick={() => setOpen(true)}
-            className="group rounded-full bg-indigo px-4 py-2 font-bold text-white transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:bg-ink hover:shadow-lg hover:shadow-indigo/25 active:translate-y-0"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-indigo px-4 py-2 font-bold text-white transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:bg-ink hover:shadow-lg hover:shadow-indigo/25 active:translate-y-0"
           >
+            <Cart className="h-4 w-4" />
             Cart{" "}
             <span key={count} className="pop rounded-full bg-white/20 px-2 py-0.5 text-xs tabular-nums">{count}</span>
           </button>

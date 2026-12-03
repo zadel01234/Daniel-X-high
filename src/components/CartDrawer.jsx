@@ -1,6 +1,7 @@
 import { useCart } from "../context/CartContext";
 import { money } from "../config";
 import { buildOrderLink } from "../utils/whatsapp";
+import { Close, Minus, Plus, WhatsApp } from "./Icons";
 
 export default function CartDrawer() {
   const { items, open, setOpen, setQty, remove, total, clear } = useCart();
@@ -17,9 +18,10 @@ export default function CartDrawer() {
           <h2 className="text-xl font-bold">Your order</h2>
           <button
             onClick={() => setOpen(false)}
-            className="rounded-full border border-line px-3 py-1 text-sm transition-colors duration-200 hover:border-ink/30 hover:bg-fog"
+            aria-label="Close cart"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line transition-colors duration-200 hover:border-ink/30 hover:bg-fog"
           >
-            Close
+            <Close className="h-4 w-4" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-5">
@@ -37,9 +39,13 @@ export default function CartDrawer() {
                     <p className="font-bold">{i.name}</p>
                     <p className="text-sm text-ink/60">{i.size} · {i.color}</p>
                     <div className="mt-2 flex items-center gap-3">
-                      <button aria-label="Decrease quantity" onClick={() => setQty(i, i.qty - 1)} className="h-7 w-7 rounded border border-line transition-colors duration-200 hover:border-ink/30 hover:bg-fog">-</button>
+                      <button aria-label="Decrease quantity" onClick={() => setQty(i, i.qty - 1)} className="inline-flex h-7 w-7 items-center justify-center rounded border border-line transition-colors duration-200 hover:border-ink/30 hover:bg-fog">
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
                       <span>{i.qty}</span>
-                      <button aria-label="Increase quantity" onClick={() => setQty(i, i.qty + 1)} className="h-7 w-7 rounded border border-line transition-colors duration-200 hover:border-ink/30 hover:bg-fog">+</button>
+                      <button aria-label="Increase quantity" onClick={() => setQty(i, i.qty + 1)} className="inline-flex h-7 w-7 items-center justify-center rounded border border-line transition-colors duration-200 hover:border-ink/30 hover:bg-fog">
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
                       <button onClick={() => remove(i)} className="ml-3 text-sm text-ink/60 underline transition-colors duration-200 hover:text-ink">Remove</button>
                     </div>
                   </div>
@@ -58,8 +64,9 @@ export default function CartDrawer() {
               target="_blank"
               rel="noreferrer"
               onClick={() => setTimeout(clear, 500)}
-              className="block rounded-full bg-[#25D366] py-3 text-center font-bold text-white transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#25D366]/30"
+              className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-center font-bold text-white transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#25D366]/30"
             >
+              <WhatsApp className="h-5 w-5" />
               Send order on WhatsApp
             </a>
           </div>
